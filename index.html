@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TeMOSS Digitech | Design & Motion Studio</title>
+    <meta name="description" content="TeMOSS Digitech designs high-craft websites for local businesses and motion graphics plus thumbnails for creators." />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="icon" type="image/png" href="logo/Black and White Minimalist Monogram Personal Logo.png" />
+    <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+      }
+    }
+    </script>
+  </head>
+  <body>
+    <div class="loader" id="loader" aria-hidden="true">
+      <img class="loader-logo" src="logo/Black and White Minimalist Monogram Personal Logo.png" alt="" />
+    </div>
+
+    <div class="page" id="main-page">
+      <header class="nav">
+        <a class="brand" href="index.html">
+          <span class="brand-mark"><img src="logo/Black and White Minimalist Monogram Personal Logo.png" alt="" /></span>
+          TeMOSS
+        </a>
+        <nav class="nav-links">
+          <a href="index.html">Home</a>
+          <a href="studio.html">Studio</a>
+          <a href="work.html">Work</a>
+          <a href="contact.html">Contact</a>
+        </nav>
+      </header>
+
+      <section class="hero">
+        <div>
+          <span class="eyebrow">Design &middot; Motion &middot; 3D</span>
+          <h1>Sharp websites for local businesses, and motion graphics that earn attention for creators.</h1>
+          <p class="lede">TeMOSS Digitech crafts high-converting landing pages, full sites, and short-form motion content — built directly, with fast turnarounds and no agency overhead.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="contact.html">Start a project <span class="arrow">&rarr;</span></a>
+            <a class="btn btn-secondary" href="work.html">See concept work</a>
+          </div>
+          <div class="hero-stats">
+            <div class="stat"><strong>3</strong><span>core services</span></div>
+            <div class="stat"><strong>Fast</strong><span>turnaround</span></div>
+            <div class="stat"><strong>Craft</strong><span>focused</span></div>
+          </div>
+        </div>
+
+        <div class="hero-visual" aria-label="Interactive 3D model">
+          <div class="hero-visual-loader"><span></span></div>
+          <canvas id="robot-canvas" data-mode="hero"></canvas>
+          <span class="visual-label">Drag to rotate</span>
+        </div>
+      </section>
+
+      <section class="section">
+        <header class="section-head reveal">
+          <h2>Services</h2>
+          <p>Built to be clear, useful, and easy to book.</p>
+        </header>
+        <div class="grid grid-3">
+          <article class="card reveal">
+            <div class="card-icon">&#x25E7;</div>
+            <h3>Website design + development</h3>
+            <p>Custom landing pages and full sites for caf&eacute;s, car washes, and real estate agents.</p>
+          </article>
+          <article class="card reveal">
+            <div class="card-icon">&#x2726;</div>
+            <h3>Motion graphics</h3>
+            <p>Short-form edits and animated content for creators who want more polish and momentum.</p>
+          </article>
+          <article class="card reveal">
+            <div class="card-icon">&#x25A3;</div>
+            <h3>YouTube thumbnail design</h3>
+            <p>Clean, high-contrast thumbnails built to earn clicks without losing clarity.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="grid grid-2">
+          <article class="panel reveal">
+            <h3>Why TeMOSS Digitech</h3>
+            <ul>
+              <li>Direct communication and fast turnarounds</li>
+              <li>High-craft work without the agency overhead</li>
+              <li>Clear design systems that stay practical for real businesses</li>
+            </ul>
+          </article>
+          <article class="panel reveal">
+            <h3>Good for</h3>
+            <ul>
+              <li>Local service businesses that need a better first impression</li>
+              <li>Creators who want motion and thumbnails that feel intentional</li>
+              <li>Founders who want one reliable partner, not a bloated process</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section class="cta reveal">
+        <div>
+          <h3>Ready to build something that feels sharper?</h3>
+          <p>Send a quick note and we&rsquo;ll reply with the right next step.</p>
+        </div>
+        <a class="btn btn-primary" href="contact.html">Start a project <span class="arrow">&rarr;</span></a>
+      </section>
+
+      <footer class="footer">
+        <span>&copy; <span id="year"></span> TeMOSS Digitech</span>
+        <span>Designed &middot; built &middot; rendered in 3D</span>
+      </footer>
+    </div>
+
+    <script type="module" src="js/app.js"></script>
+    <script type="module" src="js/scene-robot.js"></script>
+    <script>
+      // Tiny inline helper — sets the footer year without adding another module.
+      document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+  </body>
+</html>

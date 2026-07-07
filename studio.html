@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TeMOSS Digitech | Studio</title>
+    <meta name="description" content="TeMOSS Digitech is a design and motion studio for local businesses and creators." />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="icon" type="image/png" href="logo/Black and White Minimalist Monogram Personal Logo.png" />
+    <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+      }
+    }
+    </script>
+  </head>
+  <body>
+    <div class="loader" id="loader" aria-hidden="true">
+      <img class="loader-logo" src="logo/Black and White Minimalist Monogram Personal Logo.png" alt="" />
+    </div>
+
+    <div class="page" id="main-page">
+      <header class="nav">
+        <a class="brand" href="index.html">
+          <span class="brand-mark"><img src="logo/Black and White Minimalist Monogram Personal Logo.png" alt="" /></span>
+          TeMOSS
+        </a>
+        <nav class="nav-links">
+          <a href="index.html">Home</a>
+          <a href="studio.html">Studio</a>
+          <a href="work.html">Work</a>
+          <a href="contact.html">Contact</a>
+        </nav>
+      </header>
+
+      <section class="hero">
+        <div>
+          <span class="eyebrow">The studio</span>
+          <h1>TeMOSS Digitech is a small, sharp studio for businesses and creators who want premium output without the agency drag.</h1>
+          <p class="lede">We started as a freelance studio with a simple promise: fast turnarounds, high-craft work, and direct contact &mdash; delivered to people who need results now.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="contact.html">Start a project <span class="arrow">&rarr;</span></a>
+            <a class="btn btn-secondary" href="work.html">See examples</a>
+          </div>
+        </div>
+
+        <div class="hero-visual" aria-label="3D model">
+          <div class="hero-visual-loader"><span></span></div>
+          <canvas id="robot-canvas" data-mode="hero"></canvas>
+          <span class="visual-label">TeMOSS robot</span>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="grid grid-2">
+          <article class="panel reveal">
+            <h3>What we do</h3>
+            <p>We design high-converting websites for local service businesses and create clear, cinematic motion content for creators. The goal is always the same: make the offer feel stronger, clearer, and more memorable.</p>
+          </article>
+          <article class="panel reveal">
+            <h3>How we work</h3>
+            <p>Direct process, no layers. Quick strategy, thoughtful design, sharp execution &mdash; so your website or content launches fast and still feels premium.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section">
+        <header class="section-head reveal">
+          <h2>Principles</h2>
+          <p>The few things we hold ourselves to on every project.</p>
+        </header>
+        <div class="grid grid-3">
+          <article class="card reveal">
+            <div class="card-icon">&#x2192;</div>
+            <h3>Direct</h3>
+            <p>You talk to the people doing the work. No account managers, no middle layer.</p>
+          </article>
+          <article class="card reveal">
+            <div class="card-icon">&#x25C6;</div>
+            <h3>Craft-first</h3>
+            <p>Every detail earns its place. Typography, motion, pacing, hierarchy &mdash; all intentional.</p>
+          </article>
+          <article class="card reveal">
+            <div class="card-icon">&#x221E;</div>
+            <h3>Built to last</h3>
+            <p>Design systems and assets that stay useful long after launch, not just for the screenshot.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="cta reveal">
+        <div>
+          <h3>Want to see if we&rsquo;re a fit?</h3>
+          <p>One short message is enough. We&rsquo;ll tell you straight away.</p>
+        </div>
+        <a class="btn btn-primary" href="contact.html">Get in touch <span class="arrow">&rarr;</span></a>
+      </section>
+
+      <footer class="footer">
+        <span>&copy; <span id="year"></span> TeMOSS Digitech</span>
+        <span>Designed &middot; built &middot; rendered in 3D</span>
+      </footer>
+    </div>
+
+    <!-- Ambient 3D robot, fixed bottom-right -->
+    <div class="ambient-robot" aria-hidden="true">
+      <canvas id="ambient-canvas" data-mode="ambient"></canvas>
+    </div>
+
+    <script type="module" src="js/app.js"></script>
+    <!-- Reuse the robot scene for both hero and ambient (two canvases = two scenes via re-import). -->
+    <script type="module">
+      import { initRobotScene } from './js/scene-robot.js';
+      const hero = document.getElementById('robot-canvas');
+      if (hero) initRobotScene(hero, 'hero');
+      const ambient = document.getElementById('ambient-canvas');
+      if (ambient) initRobotScene(ambient, 'ambient');
+    </script>
+    <script>
+      document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+  </body>
+</html>

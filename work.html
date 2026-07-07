@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TeMOSS Digitech | Work</title>
+    <meta name="description" content="Selected concept work from TeMOSS Digitech — website, motion, and thumbnail projects for local businesses and creators." />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="icon" type="image/png" href="logo/Black and White Minimalist Monogram Personal Logo.png" />
+    <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+      }
+    }
+    </script>
+  </head>
+  <body>
+    <div class="loader" id="loader" aria-hidden="true">
+      <img class="loader-logo" src="logo/Black and White Minimalist Monogram Personal Logo.png" alt="" />
+    </div>
+
+    <div class="page" id="main-page">
+      <header class="nav">
+        <a class="brand" href="index.html">
+          <span class="brand-mark"><img src="logo/Black and White Minimalist Monogram Personal Logo.png" alt="" /></span>
+          TeMOSS
+        </a>
+        <nav class="nav-links">
+          <a href="index.html">Home</a>
+          <a href="studio.html">Studio</a>
+          <a href="work.html">Work</a>
+          <a href="contact.html">Contact</a>
+        </nav>
+      </header>
+
+      <section class="hero">
+        <div>
+          <span class="eyebrow">Selected concepts</span>
+          <h1>Concept projects that show direction clearly before the real launch.</h1>
+          <p class="lede">A small set of flexible placeholders so new client work can be slotted in without changing the layout or losing the rhythm.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="contact.html">Request a project <span class="arrow">&rarr;</span></a>
+          </div>
+        </div>
+        <div class="hero-visual" aria-label="Work preview">
+          <div class="visual-block" style="height:100%;display:flex;flex-direction:column;justify-content:space-between;padding:24px;">
+            <div>
+              <div style="font-size:0.74rem;letter-spacing:0.22em;text-transform:uppercase;color:var(--muted-2);">Selected</div>
+              <div style="font-size:2.4rem;letter-spacing:-0.03em;margin-top:8px;">4 directions</div>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px;">
+              <div style="aspect-ratio:1/1;border-radius:10px;background:linear-gradient(135deg,rgba(245,241,234,0.06),rgba(181,101,74,0.10));"></div>
+              <div style="aspect-ratio:1/1;border-radius:10px;background:linear-gradient(135deg,rgba(245,241,234,0.06),rgba(245,241,234,0.02));"></div>
+              <div style="aspect-ratio:1/1;border-radius:10px;background:linear-gradient(135deg,rgba(181,101,74,0.10),rgba(245,241,234,0.04));"></div>
+              <div style="aspect-ratio:1/1;border-radius:10px;background:linear-gradient(135deg,rgba(245,241,234,0.04),rgba(181,101,74,0.06));"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <header class="section-head reveal">
+          <h2>Projects</h2>
+          <p>Concept work for websites, motion, and thumbnails.</p>
+        </header>
+        <div class="grid grid-3">
+          <article class="card work-card tilt reveal">
+            <h3>Neighborhood Caf&eacute;</h3>
+            <p>Concept for a warm landing page that helps a local caf&eacute; turn Instagram traffic into walk-in visits.</p>
+            <div class="preview">Website preview</div>
+          </article>
+          <article class="card work-card tilt reveal">
+            <h3>Driveway Detail Co.</h3>
+            <p>Service-first layout concept designed to make booking and local trust feel immediate.</p>
+            <div class="preview">Website preview</div>
+          </article>
+          <article class="card work-card tilt reveal">
+            <h3>Creator Shorts Reel</h3>
+            <p>Motion concept for a short-form reel that sharpens pacing, captions, and brand rhythm.</p>
+            <div class="preview">Motion preview</div>
+          </article>
+          <article class="card work-card tilt reveal">
+            <h3>Thumbnail Series</h3>
+            <p>Thumbnail direction for a creator channel that needed stronger contrast and clearer click intent.</p>
+            <div class="preview">Thumbnail preview</div>
+          </article>
+        </div>
+      </section>
+
+      <section class="cta reveal">
+        <div>
+          <h3>Have a project in mind?</h3>
+          <p>Send a short note &mdash; we&rsquo;ll let you know if it&rsquo;s a fit.</p>
+        </div>
+        <a class="btn btn-primary" href="contact.html">Start a project <span class="arrow">&rarr;</span></a>
+      </section>
+
+      <footer class="footer">
+        <span>&copy; <span id="year"></span> TeMOSS Digitech</span>
+        <span>Designed &middot; built &middot; rendered in 3D</span>
+      </footer>
+    </div>
+
+    <script type="module" src="js/app.js"></script>
+    <!-- Work page adds a tiny CSS 3D tilt to .tilt elements (no WebGL). -->
+    <script>
+      document.querySelectorAll('.tilt').forEach((el) => {
+        el.addEventListener('mousemove', (e) => {
+          const r = el.getBoundingClientRect();
+          const x = (e.clientX - r.left) / r.width - 0.5;
+          const y = (e.clientY - r.top) / r.height - 0.5;
+          el.classList.add('is-tilting');
+          el.style.transform = `perspective(900px) rotateX(${(-y * 6).toFixed(2)}deg) rotateY(${(x * 8).toFixed(2)}deg) translateY(-4px)`;
+        });
+        el.addEventListener('mouseleave', () => {
+          el.classList.remove('is-tilting');
+          el.style.transform = '';
+        });
+      });
+      document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+  </body>
+</html>
